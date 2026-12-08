@@ -1,0 +1,18 @@
+# Fine-tune from the pretrained weights.
+init: pretrained
+batchnorm: false
+steps: 20000
+batch_size: 16
+lr: 2.0e-4
+weight_decay: 1.0e-4
+warmup_steps: 500
+grad_clip: 5.0
+freeze_mapping: false
+roi_prob: 0.3
+prior_empty_prob: 0.2
+max_side: 640
+workers: 4
+amp: false
+save_every: 1000
+log_every: 50
+seed: 0
