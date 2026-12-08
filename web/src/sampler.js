@@ -1,12 +1,14 @@
+import samplerBase64 from "./sampler-wasm.js";
+
 const MAX_SIZE = 4096;
 
 const isDimension = n => Number.isInteger(n) && n > 0 && n <= MAX_SIZE;
 
 /**
  * Loads the WASM grid sampler.
- * @param {URL | string | BufferSource} [source] URL of sampler.wasm, or its bytes.
+ * @param {URL | string | BufferSource} [source] URL of sampler.wasm, or its bytes. Defaults to the inlined binary.
  */
-export async function createSampler(source = new URL("./sampler.wasm", import.meta.url)) {
+export async function createSampler(source = decodeBase64(samplerBase64)) {
   let bytes = source;
   if (source instanceof URL || typeof source === "string") {
     const response = await fetch(source);
@@ -50,4 +52,11 @@ export async function createSampler(source = new URL("./sampler.wasm", import.me
       return output;
     },
   };
+}
+
+function decodeBase64(text) {
+  const binary = atob(text);
+  const bytes = new Uint8Array(binary.length);
+  for (let i = 0; i < binary.length; i++) bytes[i] = binary.charCodeAt(i);
+  return bytes;
 }

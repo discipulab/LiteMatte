@@ -46,7 +46,7 @@ Browser only: with Next.js or other SSR frameworks, call it from a client compon
 | `modelUrl` | the models bundled in this package, served from jsDelivr | Directory with `mapping/` and `segmentation/`. |
 | `wasmPaths` | matching `@tensorflow/tfjs-backend-wasm` release on jsDelivr | Directory URL, or a map from file name to URL. |
 | `threads` | `1` | TF.js WASM threads. |
-| `sampler` | resolved by your bundler | URL or bytes of `sampler.wasm`. |
+| `sampler` | inlined in the package | URL or bytes of `sampler.wasm`. |
 
 To serve everything from your own origin, copy `node_modules/litematte/model/` and `node_modules/@tensorflow/tfjs-backend-wasm/dist/*.wasm` into your public folder and pass `modelUrl` and `wasmPaths`.
 

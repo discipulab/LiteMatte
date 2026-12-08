@@ -1,8 +1,17 @@
 {
   "name": "litematte",
-  "version": "0.1.0",
+  "version": "0.1.1",
   "description": "Real-time person segmentation and background blur or replacement in the browser (TF.js WASM + WebGL).",
-  "keywords": ["segmentation", "background-blur", "virtual-background", "video-call", "webrtc", "tensorflow", "wasm", "webgl"],
+  "keywords": [
+    "segmentation",
+    "background-blur",
+    "virtual-background",
+    "video-call",
+    "webrtc",
+    "tensorflow",
+    "wasm",
+    "webgl"
+  ],
   "homepage": "https://discipulab.github.io/LiteMatte/",
   "repository": {
     "type": "git",

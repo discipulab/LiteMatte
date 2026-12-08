@@ -5,7 +5,7 @@ export interface LiteMatteOptions {
   wasmPaths?: string | Record<string, string>;
   /** TF.js WASM threads. */
   threads?: number;
-  /** `sampler.wasm` URL or bytes. Resolved relative to the package by default. */
+  /** `sampler.wasm` URL or bytes. The binary is inlined in the package by default. */
   sampler?: URL | string | BufferSource;
 }
 

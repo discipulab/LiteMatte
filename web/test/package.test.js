@@ -23,3 +23,9 @@ test("published entry points exist", () => {
     assert.ok(existsSync(new URL(`../${path}`, import.meta.url)), path);
   }
 });
+
+test("inlined sampler matches sampler.wasm", async () => {
+  const { default: inlined } = await import("../src/sampler-wasm.js");
+  const file = readFileSync(new URL("../src/sampler.wasm", import.meta.url));
+  assert.equal(inlined, file.toString("base64"));
+});
