@@ -1,15 +1,34 @@
 {
   "name": "litematte",
   "version": "0.1.0",
-  "description": "Real-time person segmentation and background compositing in the browser (TF.js WASM).",
+  "description": "Real-time person segmentation and background blur or replacement in the browser (TF.js WASM + WebGL).",
+  "keywords": ["segmentation", "background-blur", "virtual-background", "video-call", "webrtc", "tensorflow", "wasm", "webgl"],
+  "homepage": "https://discipulab.github.io/LiteMatte/",
+  "repository": {
+    "type": "git",
+    "url": "git+https://github.com/discipulab/LiteMatte.git",
+    "directory": "web"
+  },
+  "bugs": "https://github.com/discipulab/LiteMatte/issues",
   "type": "module",
-  "main": "src/index.js",
+  "main": "./src/index.js",
+  "module": "./src/index.js",
+  "types": "./src/index.d.ts",
   "exports": {
-    ".": "./src/index.js"
+    ".": {
+      "types": "./src/index.d.ts",
+      "default": "./src/index.js"
+    },
+    "./model/*": "./model/*",
+    "./sampler.wasm": "./src/sampler.wasm",
+    "./package.json": "./package.json"
   },
   "files": [
-    "src"
+    "src",
+    "model",
+    "!model/.gitkeep"
   ],
+  "sideEffects": false,
   "scripts": {
     "dev": "vite",
     "build": "vite build",
@@ -17,12 +36,15 @@
     "build:wasm": "sh wasm/build.sh",
     "test": "node --test \"test/*.test.js\""
   },
-  "dependencies": {
-    "@tensorflow/tfjs-backend-wasm": "4.22.0",
-    "@tensorflow/tfjs-converter": "4.22.0",
-    "@tensorflow/tfjs-core": "4.22.0"
+  "peerDependencies": {
+    "@tensorflow/tfjs-backend-wasm": "^4.22.0",
+    "@tensorflow/tfjs-converter": "^4.22.0",
+    "@tensorflow/tfjs-core": "^4.22.0"
   },
   "devDependencies": {
+    "@tensorflow/tfjs-backend-wasm": "4.22.0",
+    "@tensorflow/tfjs-converter": "4.22.0",
+    "@tensorflow/tfjs-core": "4.22.0",
     "vite": "^6.0.0"
   }
 }

@@ -96,6 +96,8 @@ cd web && npm install && npm run dev        # open the printed URL
 
 The exported models are included in `web/model/`. After retraining, regenerate them with `python -m litematte.cli.export --weights <checkpoint>`.
 
+Install it in your own project with `npm install litematte` (see [web/README.md](web/README.md)).
+
 `npm run build` writes the demo as a static site to `web/dist/`. Serve it from any web server, e.g. `python -m http.server -d web/dist`, and open it on `localhost` or over HTTPS (browsers only allow camera access there).
 
 ```js
