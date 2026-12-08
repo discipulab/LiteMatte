@@ -25,6 +25,7 @@ LiteMatte separates people from their background in live video. It blurs or repl
 - **Small.** Two MobileNetV2-style networks with 756K parameters in total, in a single 3 MB file.
 - **Stable on video.** Every frame reuses the previous mask, and temporal smoothing keeps edges from flickering.
 - **Adaptive.** Region-of-interest tracking focuses compute on the subject and switches to higher resolution when the subject gets small.
+- **Runs in the browser.** The same pipeline ships as a web runtime: TF.js on WebAssembly for inference, a compiled WASM frame sampler and WebGL compositing.
 - **Scene-aware.** A lightweight mapping network reads the whole frame and adapts the segmenter to the current lighting and scene.
 - **Ready to use.** Background blur and image replacement are built in, along with a live webcam app and a training pipeline.
 
@@ -81,18 +82,31 @@ for frame in video:  # (H, W, 3) uint8 RGB, consecutive frames
     out = composite(frame, mask)  # or composite(frame, mask, background=image)
 ```
 
+### Browser
+
+```bash
+python -m litematte.cli.export              # model/litematte.pt -> web/model/
+cd web && npm install && npm run dev        # open the printed URL
+```
+
+`npm run build` writes the demo as a static site to `web/dist/`. Serve it from any web server, e.g. `python -m http.server -d web/dist`, and open it on `localhost` or over HTTPS (browsers only allow camera access there).
+
+```js
+import { createCompositor, createLiteMatte } from "litematte";
+
+// wasmPaths: where the TF.js WASM binaries are served (see web/demo/main.js for a Vite setup)
+const matte = await createLiteMatte({ modelUrl: "/model/", wasmPaths: "/tfjs-wasm/" });
+const compositor = createCompositor(outputCanvas);
+
+const { mask, width, height } = await matte.segment(imageData.data, frame.width, frame.height);
+compositor.render(frame, mask, width, height);   // pass an ImageBitmap as 5th argument to replace the background
+```
+
 ## How it works
 
-```
-frame ──► grid sampler ──┬──► MappingNet ──► scene vector mm_w ─┐   (refreshed every 150 frames)
-                         │                                      ▼
-                         └──► ROI crop ⊕ previous mask ──► SegmentationNet ──► mask
-                                                                                │
-                              temporal smoothing ◄──────────────────────────────┘
-                                     │
-                                     ▼
-                     compositor (blur or replace) ──► output frame
-```
+<p align="center">
+  <img src="assets/pipeline.svg" alt="LiteMatte pipeline" width="100%">
+</p>
 
 1. **Grid sampling.** The frame is downsampled to a small model grid, such as 176×96 for 16:9 video.
 2. **MappingNet.** Reads the full frame and produces a 208-channel vector that modulates the segmenter's features.
@@ -117,7 +131,7 @@ python -m litematte.cli.train --config configs/scratch.yaml  --data DATA --out r
 python -m litematte.cli.train --config configs/finetune.yaml --data DATA --resume runs/finetune/last.pt --steps 40000
 ```
 
-Settings live in `configs/` and command-line flags override them. Use `--backgrounds DIR` to train on foreground images composited onto your own backgrounds. Checkpoints written to `--out` load directly with `load_pretrained(path)`.
+Settings live in `configs/` and command-line flags override them. Use `--backgrounds DIR` to train on foreground images composited onto your own backgrounds. Checkpoints written to `--out` load directly with `load_pretrained(path)`, and `python -m litematte.cli.export --weights <checkpoint>` exports them to the web runtime.
 
 ## Project structure
 
@@ -133,7 +147,15 @@ src/litematte/
 ├── data.py              datasets and augmentation
 ├── losses.py            matte loss
 ├── training.py          TrainConfig and training loop
-└── cli/                 train.py · demo.py
+├── export.py            TF.js graph export for the web runtime
+└── cli/                 train.py · export.py · demo.py
+web/
+├── src/                 createLiteMatte, segmenter, pipeline, WASM sampler, WebGL compositor
+├── wasm/                sampler.c and build script
+├── demo/                browser webcam demo
+├── test/                node tests
+├── vendor/              TF.js 4.22.0 runtime files used by the demo build
+└── model/               exported models (not tracked)
 ```
 
 ## Development
@@ -142,4 +164,9 @@ src/litematte/
 pip install -e ".[dev]"
 pre-commit install
 ruff check . && ruff format .
+
+cd web
+npm test                 # sampler, pipeline and model tests
+npm run build:wasm       # rebuild src/sampler.wasm (needs clang with the wasm32 target)
 ```
+

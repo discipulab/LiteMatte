@@ -1,0 +1,60 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>LiteMatte · live background blur in the browser</title>
+    <link rel="icon" href="./favicon.svg" />
+    <link rel="stylesheet" href="./style.css" />
+  </head>
+  <body>
+    <header>
+      <img src="./favicon.svg" alt="" width="44" height="44" />
+      <div>
+        <h1>LiteMatte</h1>
+        <p>Real-time person segmentation for video calls and streaming</p>
+      </div>
+    </header>
+
+    <main>
+      <section class="stage">
+        <canvas id="output" width="640" height="360"></canvas>
+        <div id="placeholder" class="placeholder">
+          <p id="status" role="status" aria-live="polite">Loading model…</p>
+        </div>
+        <video id="input" muted playsinline></video>
+      </section>
+
+      <section class="toolbar">
+        <button id="toggle" class="primary" disabled>Start camera</button>
+
+        <div class="segmented" role="group" aria-label="Background">
+          <button id="blur" class="active" disabled>Blur</button>
+          <button id="image" disabled>Image</button>
+        </div>
+        <input id="background" type="file" accept="image/*" hidden />
+
+        <label class="select">
+          <span>Resolution</span>
+          <select id="resolution">
+            <option value="640x360" selected>360p</option>
+            <option value="640x480">480p</option>
+            <option value="1280x720">720p</option>
+            <option value="1920x1080">1080p</option>
+          </select>
+        </label>
+      </section>
+
+      <section class="stats" aria-live="off">
+        <span><b id="fps">–</b> fps</span>
+        <span><b id="ms">–</b> ms / frame</span>
+        <span>grid <b id="grid">–</b></span>
+        <span>ROI state <b id="roi">–</b></span>
+      </section>
+    </main>
+
+    <footer>Everything runs locally in your browser. No video leaves this page.</footer>
+
+    <script type="module" src="./main.js"></script>
+  </body>
+</html>

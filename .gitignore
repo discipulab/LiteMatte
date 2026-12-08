@@ -14,6 +14,11 @@ runs/
 masks/
 data/
 
+# Web
+node_modules/
+web/model/*
+!web/model/.gitkeep
+
 # Editors / OS
 .vscode/
 .idea/

@@ -1,0 +1,28 @@
+{
+  "name": "litematte",
+  "version": "0.1.0",
+  "description": "Real-time person segmentation and background compositing in the browser (TF.js WASM).",
+  "type": "module",
+  "main": "src/index.js",
+  "exports": {
+    ".": "./src/index.js"
+  },
+  "files": [
+    "src"
+  ],
+  "scripts": {
+    "dev": "vite",
+    "build": "vite build",
+    "preview": "vite preview",
+    "build:wasm": "sh wasm/build.sh",
+    "test": "node --test \"test/*.test.js\""
+  },
+  "dependencies": {
+    "@tensorflow/tfjs-backend-wasm": "4.22.0",
+    "@tensorflow/tfjs-converter": "4.22.0",
+    "@tensorflow/tfjs-core": "4.22.0"
+  },
+  "devDependencies": {
+    "vite": "^6.0.0"
+  }
+}
