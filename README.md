@@ -54,7 +54,7 @@ uv pip install torch==2.6.0 --index-url https://download.pytorch.org/whl/cu124
 uv pip install -e ".[demo]"
 ```
 
-Put the weights at `model/litematte.pt`, or set `LITEMATTE_WEIGHTS=/path/to/weights.pt`.
+The pretrained weights are included at `model/litematte.pt`. To use other weights, set `LITEMATTE_WEIGHTS=/path/to/weights.pt`.
 
 ## Quick start
 
@@ -85,9 +85,10 @@ for frame in video:  # (H, W, 3) uint8 RGB, consecutive frames
 ### Browser
 
 ```bash
-python -m litematte.cli.export              # model/litematte.pt -> web/model/
 cd web && npm install && npm run dev        # open the printed URL
 ```
+
+The exported models are included in `web/model/`. After retraining, regenerate them with `python -m litematte.cli.export --weights <checkpoint>`.
 
 `npm run build` writes the demo as a static site to `web/dist/`. Serve it from any web server, e.g. `python -m http.server -d web/dist`, and open it on `localhost` or over HTTPS (browsers only allow camera access there).
 
@@ -139,7 +140,7 @@ Settings live in `configs/` and command-line flags override them. Use `--backgro
 assets/                  logo
 configs/                 training configs
 environment.yml          conda environment
-model/                   weights (not tracked)
+model/                   pretrained weights
 src/litematte/
 ├── models.py            MappingNet, SegmentationNet, LiteMatte
 ├── pipeline.py          FramePipeline: sampling, SmartROI, smoothing
@@ -155,7 +156,7 @@ web/
 ├── demo/                browser webcam demo
 ├── test/                node tests
 ├── vendor/              TF.js 4.22.0 runtime files used by the demo build
-└── model/               exported models (not tracked)
+└── model/               exported web models
 ```
 
 ## Development

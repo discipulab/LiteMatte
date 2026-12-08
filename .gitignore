@@ -7,17 +7,13 @@ dist/
 .venv/
 .ruff_cache/
 
-# Weights and outputs
-model/*
-!model/.gitkeep
+# Outputs
 runs/
 masks/
 data/
 
 # Web
 node_modules/
-web/model/*
-!web/model/.gitkeep
 
 # Editors / OS
 .vscode/

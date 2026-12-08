@@ -1,10 +1,24 @@
+import { readFileSync } from "node:fs";
 import { resolve } from "node:path";
-import { defineConfig } from "vite";
+import { defineConfig, normalizePath } from "vite";
 
 // The demo is built against the TF.js release committed in vendor/ (same version as package.json).
 const tfjs = file => resolve(import.meta.dirname, "vendor/tfjs-4.22.0", file);
 
+const vendorDir = normalizePath(resolve(import.meta.dirname, "vendor"));
+
+// The vendored TF.js files reference source maps that are not committed; drop the reference on load.
+const vendorWithoutSourceMaps = {
+  name: "vendor-without-source-maps",
+  load(id) {
+    if (normalizePath(id).startsWith(vendorDir) && id.endsWith(".js")) {
+      return readFileSync(id, "utf8").replace(/\n\/\/# sourceMappingURL=\S+\s*$/, "\n");
+    }
+  },
+};
+
 export default defineConfig({
+  plugins: [vendorWithoutSourceMaps],
   root: "demo",
   base: "./",
   publicDir: resolve(import.meta.dirname, "model"),
