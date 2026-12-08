@@ -9,6 +9,10 @@
 </p>
 
 <p align="center">
+  <a href="https://discipulab.github.io/LiteMatte/"><b>Try the live demo</b></a> &nbsp;·&nbsp; runs in your browser with WebAssembly
+</p>
+
+<p align="center">
   <img src="https://img.shields.io/badge/python-3.10%2B-3776AB?logo=python&logoColor=white" alt="Python 3.10+">
   <img src="https://img.shields.io/badge/PyTorch-2.4%2B-EE4C2C?logo=pytorch&logoColor=white" alt="PyTorch 2.4+">
   <img src="https://img.shields.io/badge/params-756K-F08A6C" alt="756K parameters">
@@ -25,7 +29,7 @@ LiteMatte separates people from their background in live video. It blurs or repl
 - **Small.** Two MobileNetV2-style networks with 756K parameters in total, in a single 3 MB file.
 - **Stable on video.** Every frame reuses the previous mask, and temporal smoothing keeps edges from flickering.
 - **Adaptive.** Region-of-interest tracking focuses compute on the subject and switches to higher resolution when the subject gets small.
-- **Runs in the browser.** The same pipeline ships as a web runtime: TF.js on WebAssembly for inference, a compiled WASM frame sampler and WebGL compositing.
+- **Runs in the browser.** [Try the live demo](https://discipulab.github.io/LiteMatte/). The same pipeline ships as a web runtime: TF.js on WebAssembly for inference, a compiled WASM frame sampler and WebGL compositing.
 - **Scene-aware.** A lightweight mapping network reads the whole frame and adapts the segmenter to the current lighting and scene.
 - **Ready to use.** Background blur and image replacement are built in, along with a live webcam app and a training pipeline.
 
@@ -83,6 +87,8 @@ for frame in video:  # (H, W, 3) uint8 RGB, consecutive frames
 ```
 
 ### Browser
+
+Try it live: **[discipulab.github.io/LiteMatte](https://discipulab.github.io/LiteMatte/)** (WebAssembly, runs entirely in your browser).
 
 ```bash
 cd web && npm install && npm run dev        # open the printed URL
